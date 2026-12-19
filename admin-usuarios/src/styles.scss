@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
+:root {
+  --navy: #172554; --blue: #3984d6; --cyan: #8bdcf0; --pink: #e9a6d0;
+  --bg: #f4f7fc; --muted: #52647e; --line: #dce5f0;
+  --heading: Poppins, Inter, system-ui, sans-serif;
+  --body: Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--navy); font: 15px/1.55 var(--body); }
+button, input, select { font: inherit; }
+h1, h2, h3 { font-family: var(--heading); }
+.mat-mdc-select-panel, .mat-mdc-dialog-surface { background-color: white !important; }
+
+.login-brand { display: flex; align-items: center; gap: 10px; justify-content: center; margin-bottom: 20px; font: 700 19px var(--heading); color: var(--navy); }
+app-login .login-form { background: white !important; border: 1px solid var(--line); border-radius: 18px !important; }
+app-login .login-title { color: var(--navy) !important; }
+app-login .btn-login { background: var(--navy) !important; border-radius: 10px; }

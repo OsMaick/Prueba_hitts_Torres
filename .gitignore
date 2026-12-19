@@ -1,0 +1,11 @@
+**/node_modules/
+**/vendor/
+**/dist/
+**/.angular/
+**/.env
+**/.env.*
+!**/.env.example
+**/.phpunit.result.cache
+**/storage/logs/*.log
+**/bootstrap/cache/*.php
+**/*.sqlite

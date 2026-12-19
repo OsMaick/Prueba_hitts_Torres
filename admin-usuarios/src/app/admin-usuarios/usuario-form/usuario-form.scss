@@ -1,0 +1,9 @@
+:host { display: block; color: var(--navy); }
+.dlg-title { font: 700 24px/1.25 var(--heading); color: var(--navy); margin: 18px 24px 10px; }
+.dlg-close { position: absolute; right: 16px; top: 14px; border: 0; border-radius: 50%; width: 32px; height: 32px; background: #e6f0fc; color: var(--navy); cursor: pointer; font-size: 22px; }
+.form-scroll-wrapper { max-height: 72vh; overflow: auto; }
+.usuario-form { padding: 12px 24px 20px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+.field { width: 100%; min-width: 0; }
+.dlg-actions { display: flex; gap: 8px; }
+@media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } .usuario-form { padding: 8px 16px 16px; } }

@@ -1,0 +1,59 @@
+<main class="shell">
+  <header class="brandbar">
+    <div class="brand"><img src="assets/osmaick-logo.svg" alt="" width="44" height="44">
+      <div><strong>OsMaick Solutions</strong><small>Administración</small></div>
+    </div>
+    <button mat-button class="secondary" (click)="logout()"><mat-icon>logout</mat-icon> Cerrar sesión</button>
+  </header>
+  <section class="hero">
+    <div><span class="eyebrow">Gestión de personas</span><h1>Administración de usuarios</h1>
+      <p>Consulta y organiza las cuentas por departamento y cargo.</p></div>
+    <mat-icon class="hero-icon" aria-hidden="true">groups</mat-icon>
+  </section>
+  <section class="panel" aria-label="Listado de usuarios">
+    <div class="panel-head"><div><span class="eyebrow">Directorio</span><h2>Usuarios</h2></div>
+      <button mat-flat-button class="primary" (click)="openForm()"><mat-icon>person_add</mat-icon> Nuevo usuario</button>
+    </div>
+    <div class="filters">
+      <mat-form-field appearance="outline"><mat-label>Buscar usuario</mat-label>
+        <input matInput #search [value]="globalSearch" (keyup.enter)="applyFilter(search.value)">
+      </mat-form-field>
+      <button mat-stroked-button class="search-button" (click)="applyFilter(search.value)">Buscar</button>
+      <mat-form-field appearance="outline"><mat-label>Departamento</mat-label>
+        <mat-select [(value)]="filtros.departamentoId" (selectionChange)="filtrar()">
+          <mat-option value="">Todos</mat-option>
+          <mat-option *ngFor="let d of departamentos" [value]="d.id">{{ d.nombre }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline"><mat-label>Cargo</mat-label>
+        <mat-select [(value)]="filtros.cargoId" (selectionChange)="filtrar()">
+          <mat-option value="">Todos</mat-option>
+          <mat-option *ngFor="let c of cargos" [value]="c.id">{{ c.nombre }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <p *ngIf="loading" role="status">Cargando usuarios…</p>
+    <p *ngIf="error" role="alert" class="error">{{ error }} <button mat-button (click)="loadPage()">Reintentar</button></p>
+    <div class="table-wrap">
+      <table mat-table [dataSource]="dataSource" matSort>
+        <ng-container matColumnDef="usuario"><th mat-header-cell *matHeaderCellDef mat-sort-header>Usuario</th><td mat-cell *matCellDef="let row" data-label="Usuario">{{ row.usuario }}</td></ng-container>
+        <ng-container matColumnDef="nombres"><th mat-header-cell *matHeaderCellDef mat-sort-header>Nombres</th><td mat-cell *matCellDef="let row" data-label="Nombres">{{ row.nombres }}</td></ng-container>
+        <ng-container matColumnDef="apellidos"><th mat-header-cell *matHeaderCellDef mat-sort-header>Apellidos</th><td mat-cell *matCellDef="let row" data-label="Apellidos">{{ row.apellidos }}</td></ng-container>
+        <ng-container matColumnDef="departamento"><th mat-header-cell *matHeaderCellDef mat-sort-header>Departamento</th><td mat-cell *matCellDef="let row" data-label="Departamento">{{ row.departamento?.nombre }}</td></ng-container>
+        <ng-container matColumnDef="cargo"><th mat-header-cell *matHeaderCellDef mat-sort-header>Cargo</th><td mat-cell *matCellDef="let row" data-label="Cargo">{{ row.cargo?.nombre }}</td></ng-container>
+        <ng-container matColumnDef="email"><th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th><td mat-cell *matCellDef="let row" data-label="Email">{{ row.email }}</td></ng-container>
+        <ng-container matColumnDef="acciones"><th mat-header-cell *matHeaderCellDef>Acciones</th><td mat-cell *matCellDef="let row" data-label="Acciones">
+          <button mat-button class="edit" (click)="openForm(row)">Editar</button>
+          <button mat-button class="remove" (click)="confirmDelete(row.id)">Eliminar</button>
+        </td></ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+    <p *ngIf="!loading && !error && total === 0" class="empty">No hay usuarios para estos filtros.</p>
+    <small class="hint">El orden se aplica a la página actual.</small>
+    <mat-paginator [length]="total" [pageIndex]="page - 1" [pageSize]="perPage"
+      [pageSizeOptions]="[5, 10, 20, 50]" (page)="onPageChange($event)"></mat-paginator>
+  </section>
+  <footer>OsMaick Solutions · Administración de usuarios</footer>
+</main>

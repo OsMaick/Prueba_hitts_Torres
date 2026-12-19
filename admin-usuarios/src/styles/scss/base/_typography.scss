@@ -1,0 +1,12 @@
+@use '../theme/variables' as vars;
+h1, h2, h3, h4, h5, h6 {
+  font-weight: vars.$font-weight-semibold;
+  line-height: 1.2;
+  color: vars.$color-text-primary;
+}
+
+p {
+  font-weight: vars.$font-weight-normal;
+  line-height: vars.$line-height-base;
+  color: vars.$color-text-secondary;
+}

@@ -1,0 +1,11 @@
+@use '../theme/variables' as vars;
+
+.mat-error {
+  color: vars.$color-error;
+  font-size: vars.$font-size-sm;
+  margin-top: 0.25rem;
+}
+
+input.ng-invalid.ng-touched {
+  border-color: vars.$color-error !important;
+}

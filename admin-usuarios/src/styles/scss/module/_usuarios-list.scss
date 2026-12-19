@@ -1,0 +1,12 @@
+// scss/module/_usuarios-list.scss
+.usuarios-list {
+  &__toolbar {
+    display: flex;
+    gap: 1rem;
+    margin: 0 0 1rem;
+  }
+
+  &__cell--active {
+    color: green;
+  }
+}
