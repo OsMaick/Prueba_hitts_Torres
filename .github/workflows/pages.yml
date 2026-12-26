@@ -1,0 +1,53 @@
+name: Publicar portal de usuarios
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "admin-usuarios/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: admin-usuarios/package-lock.json
+      - name: Instalar dependencias
+        working-directory: admin-usuarios
+        run: npm ci
+      - name: Compilar Angular para GitHub Pages
+        working-directory: admin-usuarios
+        run: npm run build -- --base-href /user-access-management-portal/
+      - name: Preparar archivos de Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: admin-usuarios/dist/admin-usuarios/browser
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar portal
+        id: deployment
+        uses: actions/deploy-pages@v4
